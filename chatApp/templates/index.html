@@ -22,6 +22,157 @@
         html {
             scroll-behavior: smooth;
         }
+
+        /* Entrance animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.8s ease-out both;
+        }
+
+        .fade-down {
+            animation: fadeDown 0.7s ease-out both;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out both;
+        }
+
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .delay-1 {
+            animation-delay: 0.12s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.24s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.36s;
+        }
+
+        .delay-4 {
+            animation-delay: 0.48s;
+        }
+
+        .delay-5 {
+            animation-delay: 0.6s;
+        }
+
+        /* Animated mobile menu */
+        #mobile-menu {
+            display: block;
+            visibility: hidden;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transform: translateY(-10px);
+            transition:
+                opacity 0.3s ease,
+                transform 0.3s ease,
+                max-height 0.4s ease,
+                visibility 0.3s ease;
+        }
+
+        #mobile-menu.menu-open {
+            visibility: visible;
+            opacity: 1;
+            max-height: 400px;
+            transform: translateY(0);
+        }
+
+        .mobile-link {
+            opacity: 0;
+            transform: translateY(-8px);
+            transition:
+                opacity 0.3s ease,
+                transform 0.3s ease,
+                background-color 0.2s ease;
+        }
+
+        #mobile-menu.menu-open .mobile-link {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #mobile-menu.menu-open .mobile-link:nth-child(1) {
+            transition-delay: 0.05s;
+        }
+
+        #mobile-menu.menu-open .mobile-link:nth-child(2) {
+            transition-delay: 0.1s;
+        }
+
+        #mobile-menu.menu-open .mobile-link:nth-child(4) {
+            transition-delay: 0.15s;
+        }
+
+        #mobile-menu.menu-open .mobile-link:nth-child(5) {
+            transition-delay: 0.2s;
+        }
+
+        /* Menu icon transition */
+        #menu-icon,
+        #close-icon {
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .menu-button-active {
+            background-color: #eff6ff;
+            border-color: #bfdbfe;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
 </head>
 
@@ -29,41 +180,64 @@
 
     <!-- NAVBAR -->
     <header class="relative z-50 border-b border-slate-100 bg-white">
+
         <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-10">
 
             <!-- LOGO -->
-            <a href="/" class="flex items-center gap-2.5">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
+            <a href="/" class="fade-down flex items-center gap-2.5">
+
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white transition duration-300 hover:rotate-6 hover:scale-105">
+
                     <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
                         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+
                     </svg>
+
                 </div>
 
                 <span class="text-xl font-extrabold tracking-tight">
                     Chat<span class="text-blue-600">Sphere</span>
                 </span>
+
             </a>
 
+
             <!-- DESKTOP NAVIGATION -->
-            <div class="hidden items-center gap-8 md:flex">
-                <a href="/" class="text-sm font-semibold text-blue-600">Home</a>
-                <a href="#about" class="text-sm font-medium text-slate-500 transition hover:text-blue-600">About</a>
+            <div class="hidden items-center gap-8 md:flex fade-down delay-1">
+
+                <a href="/" class="text-sm font-semibold text-blue-600">
+                    Home
+                </a>
+
+                <a href="#about" class="text-sm font-medium text-slate-500 transition hover:text-blue-600">
+                    About
+                </a>
+
             </div>
+
 
             <!-- DESKTOP ACTIONS -->
-            <div class="hidden items-center gap-3 md:flex">
-                <a href="/login/"
+            <div class="hidden items-center gap-3 md:flex fade-down delay-2">
+
+                <a href="{% url 'login' %}"
                     class="rounded-lg px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+
                     Log in
+
                 </a>
 
-                <a href="/register/"
-                    class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">
+                <a href="{% url 'register' %}"
+                    class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-blue-700">
+
                     Get started
+
                 </a>
+
             </div>
+
 
             <!-- MOBILE MENU BUTTON -->
             <button
@@ -72,13 +246,15 @@
                 aria-label="Open navigation menu"
                 aria-expanded="false"
                 aria-controls="mobile-menu"
-                class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition hover:bg-slate-50 md:hidden">
+                class="fade-down flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition duration-200 hover:bg-slate-50 md:hidden">
 
                 <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg"
                     width="23" height="23" viewBox="0 0 24 24"
                     fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round">
+
                     <path d="M4 6h16M4 12h16M4 18h16"/>
+
                 </svg>
 
                 <svg id="close-icon" class="hidden"
@@ -86,42 +262,57 @@
                     width="23" height="23" viewBox="0 0 24 24"
                     fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round">
+
                     <path d="m18 6-12 12M6 6l12 12"/>
+
                 </svg>
+
             </button>
 
         </nav>
 
+
         <!-- MOBILE NAVIGATION -->
         <div id="mobile-menu"
-            class="hidden absolute left-0 right-0 top-full border-b border-slate-100 bg-white px-5 py-5 shadow-lg md:hidden">
+            class="absolute left-0 right-0 top-full border-b border-slate-100 bg-white px-5 py-5 shadow-lg md:hidden"
+            aria-hidden="true">
 
             <div class="flex flex-col gap-1">
 
                 <a href="/"
-                    class="rounded-lg bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-600">
+                    class="mobile-link rounded-lg bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-600">
+
                     Home
+
                 </a>
 
                 <a href="#about"
                     class="mobile-link rounded-lg px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50">
+
                     About
+
                 </a>
 
                 <div class="my-3 border-t border-slate-100"></div>
 
-                <a href="/login/"
+                <a href="{% url 'login' %}"
                     class="mobile-link rounded-lg px-4 py-3 text-center text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+
                     Log in
+
                 </a>
 
-                <a href="/register/"
+                <a href="{% url 'register' %}"
                     class="mobile-link rounded-lg bg-blue-600 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-blue-700">
+
                     Get started
+
                 </a>
 
             </div>
+
         </div>
+
     </header>
 
 
@@ -134,56 +325,77 @@
 
             <div class="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-indigo-100 opacity-40 blur-3xl"></div>
 
+
             <div class="relative mx-auto max-w-5xl text-center">
 
-                <div class="mb-8 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2">
+                <!-- HERO BADGE -->
+                <div class="fade-up delay-1 mb-8 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2">
+
                     <span class="h-2 w-2 rounded-full bg-blue-600"></span>
 
                     <span class="text-xs font-semibold tracking-wide text-blue-700 sm:text-sm">
                         A simpler way to connect
                     </span>
+
                 </div>
 
-                <h1 class="mx-auto max-w-4xl text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl md:text-6xl lg:text-7xl">
+
+                <!-- HERO HEADING -->
+                <h1 class="fade-up delay-2 mx-auto max-w-4xl text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl md:text-6xl lg:text-7xl">
+
                     Conversations that
                     <span class="text-blue-600">bring people</span>
                     closer.
+
                 </h1>
 
-                <p class="mx-auto mt-7 max-w-2xl text-base leading-8 text-slate-500 sm:text-lg">
+
+                <!-- HERO DESCRIPTION -->
+                <p class="fade-up delay-3 mx-auto mt-7 max-w-2xl text-base leading-8 text-slate-500 sm:text-lg">
+
                     Connect with people, share your thoughts and enjoy meaningful conversations.
                     Simple, personal and always within reach.
+
                 </p>
 
-                <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
 
-                    <a href="/register/"
-                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-8 py-4 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-700 sm:w-auto">
+                <!-- HERO BUTTONS -->
+                <div class="fade-up delay-4 mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+
+                    <a href="{% url 'register' %}"
+                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-8 py-4 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-xl sm:w-auto">
 
                         Create your account
 
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
                             viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
                             <path d="M5 12h14M12 5l7 7-7 7"/>
+
                         </svg>
+
                     </a>
 
-                    <a href="/login/"
-                        class="w-full rounded-xl border border-slate-200 bg-white px-8 py-4 text-center text-sm font-bold text-slate-700 transition hover:border-blue-200 hover:bg-slate-50 sm:w-auto">
+
+                    <a href="{% url 'login' %}"
+                        class="w-full rounded-xl border border-slate-200 bg-white px-8 py-4 text-center text-sm font-bold text-slate-700 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-slate-50 sm:w-auto">
+
                         Sign in
+
                     </a>
 
                 </div>
 
+
                 <!-- CHAT PREVIEW -->
-                <div class="mx-auto mt-20 max-w-3xl rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-2xl shadow-slate-200/60 sm:p-6">
+                <div class="fade-up delay-5 mx-auto mt-20 max-w-3xl rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-2xl shadow-slate-200/60 sm:p-6">
 
                     <div class="flex items-center justify-between border-b border-slate-100 pb-4">
 
                         <div class="flex items-center gap-3">
 
-                            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 font-bold text-blue-700">
+                            <div class="floating flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 font-bold text-blue-700">
                                 M
                             </div>
 
@@ -200,9 +412,10 @@
 
                     </div>
 
+
                     <div class="flex flex-col gap-5 py-7">
 
-                        <div class="flex justify-start">
+                        <div class="fade-up delay-1 flex justify-start">
                             <div class="max-w-[85%] rounded-2xl rounded-bl-sm bg-slate-100 px-4 py-3 sm:max-w-[70%]">
                                 <p class="text-sm text-slate-700">
                                     Hey! How's your day going?
@@ -210,7 +423,8 @@
                             </div>
                         </div>
 
-                        <div class="flex justify-end">
+
+                        <div class="fade-up delay-2 flex justify-end">
                             <div class="max-w-[85%] rounded-2xl rounded-br-sm bg-blue-600 px-4 py-3 sm:max-w-[70%]">
                                 <p class="text-sm text-white">
                                     Pretty good! Great to hear from you.
@@ -218,7 +432,8 @@
                             </div>
                         </div>
 
-                        <div class="flex justify-start">
+
+                        <div class="fade-up delay-3 flex justify-start">
                             <div class="max-w-[85%] rounded-2xl rounded-bl-sm bg-slate-100 px-4 py-3 sm:max-w-[70%]">
                                 <p class="text-sm text-slate-700">
                                     We should catch up sometime!
@@ -227,6 +442,7 @@
                         </div>
 
                     </div>
+
 
                     <div class="flex items-center gap-3 border-t border-slate-100 pt-4">
 
@@ -239,8 +455,10 @@
                             <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19"
                                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
                                 <path d="m22 2-7 20-4-9-9-4Z"/>
                                 <path d="M22 2 11 13"/>
+
                             </svg>
 
                         </div>
@@ -250,13 +468,17 @@
                 </div>
 
             </div>
+
         </section>
 
+
         <!-- ABOUT -->
-        <section id="about" class="border-t border-slate-100 bg-slate-50 px-5 py-12 text-center sm:px-8">
+        <section id="about" class="fade-up border-t border-slate-100 bg-slate-50 px-5 py-12 text-center sm:px-8">
+
             <p class="text-sm font-semibold text-slate-500">
                 ChatSphere — Connect. Chat. Belong.
             </p>
+
         </section>
 
     </main>
@@ -264,9 +486,11 @@
 
     <!-- FOOTER -->
     <footer class="border-t border-slate-100 bg-white px-5 py-6 text-center">
+
         <p class="text-xs text-slate-400">
             &copy; 2026 ChatSphere. All rights reserved.
         </p>
+
     </footer>
 
 
@@ -278,31 +502,45 @@
         const menuIcon = document.getElementById('menu-icon');
         const closeIcon = document.getElementById('close-icon');
 
+
         function openMenu() {
 
-            mobileMenu.classList.remove('hidden');
+            mobileMenu.classList.add('menu-open');
+
+            mobileMenu.setAttribute('aria-hidden', 'false');
 
             menuIcon.classList.add('hidden');
             closeIcon.classList.remove('hidden');
+
+            menuButton.classList.add('menu-button-active');
 
             menuButton.setAttribute('aria-expanded', 'true');
             menuButton.setAttribute('aria-label', 'Close navigation menu');
 
         }
 
+
         function closeMenu() {
 
-            mobileMenu.classList.add('hidden');
+            mobileMenu.classList.remove('menu-open');
+
+            mobileMenu.setAttribute('aria-hidden', 'true');
 
             menuIcon.classList.remove('hidden');
             closeIcon.classList.add('hidden');
+
+            menuButton.classList.remove('menu-button-active');
 
             menuButton.setAttribute('aria-expanded', 'false');
             menuButton.setAttribute('aria-label', 'Open navigation menu');
 
         }
 
-        menuButton.addEventListener('click', function () {
+
+        // Toggle mobile navigation
+        menuButton.addEventListener('click', function (event) {
+
+            event.stopPropagation();
 
             const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
 
@@ -314,12 +552,14 @@
 
         });
 
-        // Close menu after clicking a mobile navigation link
+
+        // Close menu after clicking a navigation link
         document.querySelectorAll('.mobile-link').forEach(function (link) {
 
             link.addEventListener('click', closeMenu);
 
         });
+
 
         // Close menu when clicking outside
         document.addEventListener('click', function (event) {
@@ -333,6 +573,7 @@
 
         });
 
+
         // Close menu when pressing Escape
         document.addEventListener('keydown', function (event) {
 
@@ -342,7 +583,8 @@
 
         });
 
-        // Close mobile menu when switching to desktop width
+
+        // Close mobile menu when switching to desktop
         window.addEventListener('resize', function () {
 
             if (window.innerWidth >= 768) {
