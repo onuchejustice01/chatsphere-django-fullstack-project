@@ -29,8 +29,12 @@ SECRET_KEY = 'django-insecure-cp0hfe%tiazg^xwu(akhn%d@icl9lgajr6a0!2ve_wd$l-mbjg
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = [
+    'chatsphere-django-fullstack-project.vercel.app',
+    '.vercel.app',
+    'localhost',
+    '127.0.0.1',
+]
 
 # Application definition
 
