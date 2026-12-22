@@ -5,6 +5,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from .models import Conversation, Message
+from django.views.decorators.cache import never_cache
 
 # Create your views here.
 
@@ -37,7 +38,7 @@ def register(request):
     else:
         return render(request, 'register.html')
         
-
+@never_cache
 def login(request):
     if request.method == 'POST':
         username = request.POST['username']
