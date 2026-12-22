@@ -8,4 +8,5 @@ urlpatterns = [
   path('chat/', views.chat, name='chat'),
   path('logout/', views.logout, name='logout'),
   path('chat/<int:user_id>/', views.start_conversation, name='start_conversation'),
+  path('chat/clear/<int:conversation_id>/', views.clear_chat, name='clear_chat'),
 ]

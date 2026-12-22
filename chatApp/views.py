@@ -1,4 +1,5 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
+from django.views.decorators.http import require_POST
 from django.contrib.auth.models import User, auth
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -107,3 +108,32 @@ def start_conversation(request, user_id):
 def logout(request):
     auth.logout(request)
     return redirect('/')
+
+
+
+@login_required
+@require_POST
+def clear_chat(request, conversation_id):
+    conversation = get_object_or_404(
+        Conversation,
+        id=conversation_id
+    )
+
+    # Make sure the current user belongs to this conversation
+    if request.user not in [
+        conversation.participant_1,
+        conversation.participant_2
+    ]:
+        return redirect('chat')
+
+    # Identify the other participant
+    other_user = (
+        conversation.participant_2
+        if conversation.participant_1 == request.user
+        else conversation.participant_1
+    )
+
+    # Delete all messages, but keep the conversation
+    conversation.messages.all().delete()
+
+    return redirect('start_conversation', user_id=other_user.id)
