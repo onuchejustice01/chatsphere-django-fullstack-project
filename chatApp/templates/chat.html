@@ -199,8 +199,7 @@
     }
 </style>
 
-<section class="{% if conversation %}flex mobile-chat-enter{% else %}hidden md:flex{% endif %} w-full md:flex-1 flex-col bg-slate-50 min-h-0">
-
+<section class="{% if conversation %}flex{% else %}hidden md:flex{% endif %} w-full md:flex-1 flex-col bg-slate-50 min-h-0">
     {% if conversation %}
 
         <!-- Chat Header -->
@@ -247,39 +246,95 @@
 
 
         <!-- Messages Area -->
-        <div class="flex-1 overflow-y-auto p-4 md:p-6">
+<div class="flex-1 overflow-y-auto p-4 md:p-6">
 
-            <div class="h-full flex items-center justify-center">
+    {% if messages %}
 
-                <p class="text-sm text-slate-400 text-center">
-                    No messages yet. Say hello!
-                </p>
+        <div class="space-y-4">
 
-            </div>
+            {% for message in messages %}
+
+                {% if message.sender == request.user %}
+
+                    <!-- Sent Message -->
+                    <div class="flex justify-end">
+
+                        <div class="max-w-[80%] bg-blue-600 text-white px-4 py-3 rounded-2xl rounded-br-sm shadow-sm">
+
+                            <p class="text-sm leading-6 break-words">
+                                {{ message.content }}
+                            </p>
+
+                            <p class="text-[10px] text-blue-100 mt-2 text-right">
+                                {{ message.created_at|date:"h:i A" }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% else %}
+
+                    <!-- Received Message -->
+                    <div class="flex justify-start">
+
+                        <div class="max-w-[80%] bg-white text-slate-700 px-4 py-3 rounded-2xl rounded-bl-sm shadow-sm">
+
+                            <p class="text-sm leading-6 break-words">
+                                {{ message.content }}
+                            </p>
+
+                            <p class="text-[10px] text-slate-400 mt-2 text-right">
+                                {{ message.created_at|date:"h:i A" }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
 
         </div>
 
+    {% else %}
+
+        <div class="h-full flex items-center justify-center">
+
+            <p class="text-sm text-slate-400 text-center">
+                No messages yet. Say hello!
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
 
         <!-- Message Input Area -->
         <div class="p-4 bg-white border-t border-slate-200 shrink-0">
 
-            <form class="flex items-center gap-3">
+           <form method="POST" class="flex items-center gap-3">
 
-                <input
-                    type="text"
-                    placeholder="Write a message..."
-                    class="flex-1 min-w-0 px-5 py-3 bg-slate-100 rounded-full text-sm outline-none focus:ring-2 focus:ring-blue-500 transition"
-                >
+    {% csrf_token %}
 
-                <button
-                    type="button"
-                    class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-full transition">
+    <input
+        type="text"
+        name="content"
+        placeholder="Write a message..."
+        class="flex-1 min-w-0 px-5 py-3 bg-slate-100 rounded-full text-sm outline-none focus:ring-2 focus:ring-blue-500"
+        required
+    >
 
-                    Send
+<button
+    type="submit"
+    class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-full"
+>
+    Send
+</button>
 
-                </button>
-
-            </form>
+</form>
 
         </div>
 

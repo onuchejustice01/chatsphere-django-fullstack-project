@@ -3,7 +3,7 @@ from django.contrib.auth.models import User, auth
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
-from .models import Conversation
+from .models import Conversation, Message
 
 # Create your views here.
 
@@ -78,11 +78,30 @@ def start_conversation(request, user_id):
             participant_2=other_user
         )
 
+    # Handle submitted messages
+    if request.method == 'POST':
+        content = request.POST.get('content')
+
+        if content and content.strip():
+            Message.objects.create(
+                conversation=conversation,
+                sender=request.user,
+                content=content.strip()
+            )
+
+        return redirect('start_conversation', user_id=other_user.id)
+
+    # Retrieve conversation messages
+    messages = Message.objects.filter(
+        conversation=conversation
+    ).order_by('created_at')
+
     return render(request, 'chat.html', {
-    'users': User.objects.exclude(id=request.user.id),
-    'conversation': conversation,
-    'other_user': other_user
-})
+        'users': User.objects.exclude(id=request.user.id),
+        'conversation': conversation,
+        'other_user': other_user,
+        'messages': messages
+    })
 
 
 def logout(request):
